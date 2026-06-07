@@ -1,48 +1,87 @@
-# Library Management System
+# MediTrack
 
-A complete in-memory Java Library Management System demonstrating OOP, SOLID principles, MVC architecture, Repository layer, JUnit tests, and design patterns.
+MediTrack is a console-based Java healthcare appointment and billing system for the Airtribe Java assignment.
 
-## Features
+It demonstrates:
 
-- Book management: add, remove, update, and search by title, author, or ISBN.
-- Patron management: add and update patrons, preferences, and borrowing history.
-- Lending process: checkout and return books.
-- Inventory management: available and borrowed copy tracking.
-- Multi-branch support: create branches and transfer book copies between branches.
-- Reservation system: reserve checked-out books and notify patrons when a copy becomes available.
-- Recommendation system: strategy-based recommendations from borrowing history and patron preferences.
-- Logging: Java Util Logging is used by services for important events and errors.
+- Java package structure and JVM-friendly command-line execution
+- Encapsulation, inheritance, polymorphism, abstraction, interfaces
+- Deep cloning, immutability, enums, static initialization
+- Collections, generics, comparators, iterators, equals/hashCode
+- Custom exceptions, exception chaining, try-with-resources
+- CSV persistence and Java serialization
+- Threads, synchronization, `AtomicInteger`, `TimerTask`
+- Singleton, Factory, Strategy, Template Method, and Observer patterns
+- Java 8+ streams and lambdas
+- Manual testing through `TestRunner`
 
-## Architecture
+## Project Structure
 
-The project follows MVC with a repository-backed service layer:
-
-- `model`: domain entities and enums.
-- `repository`: interfaces plus in-memory implementations.
-- `service`: business rules and use cases.
-- `controller`: thin orchestration layer for UI/API callers.
-- `view`: console-oriented output formatting.
-- `pattern`: Observer and Strategy pattern contracts/implementations.
-
-## Design Patterns
-
-- Repository Pattern: separates persistence contracts from business logic.
-- Observer Pattern: reservation notifications are emitted to subscribed observers.
-- Strategy Pattern: recommendation algorithms are interchangeable through `RecommendationStrategy`.
-
-## SOLID Notes
-
-- Single Responsibility: repositories store, services enforce business rules, controllers coordinate.
-- Open/Closed: recommendation behavior can be extended with a new strategy without editing `RecommendationService`.
-- Liskov Substitution: repository interfaces can be replaced by another implementation.
-- Interface Segregation: focused repository and notification interfaces.
-- Dependency Inversion: services depend on abstractions instead of concrete storage classes.
-
-## Run
-
-```bash
-mvn test
-mvn exec:java -Dexec.mainClass="com.example.library.Main"
+```text
+docs/
+  JavaDocs.md
+  JVM_Report.md
+  Setup_Instructions.md
+data/
+  patients.csv
+  doctors.csv
+  appointments.csv
+src/
+  main/java/com/airtribe/meditrack/
+    Main.java
+    constants/
+    entity/
+    exception/
+    interfaces/
+    service/
+    util/
+  test/java/com/airtribe/meditrack/test/
+    TestRunner.java
 ```
 
-If Maven is not installed, import the project in IntelliJ/Eclipse as a Maven project and run `Main`.
+## Compile
+
+From the project root:
+
+```powershell
+javac -d out $(Get-ChildItem -Recurse src\main\java\com\airtribe,src\test\java\com\airtribe -Filter *.java | ForEach-Object FullName)
+```
+
+If PowerShell command substitution is awkward in your terminal, use:
+
+```powershell
+$files = Get-ChildItem -Recurse src\main\java\com\airtribe,src\test\java\com\airtribe -Filter *.java | ForEach-Object FullName
+javac -d out $files
+```
+
+## Run Console App
+
+```powershell
+java -cp out com.airtribe.meditrack.Main
+```
+
+Load sample CSV data on startup:
+
+```powershell
+java -cp out com.airtribe.meditrack.Main --loadData
+```
+
+## Run Manual Tests
+
+```powershell
+java -cp out com.airtribe.meditrack.test.TestRunner
+```
+
+## Generate JavaDocs
+
+```powershell
+$files = Get-ChildItem -Recurse src\main\java\com\airtribe -Filter *.java | ForEach-Object FullName
+javadoc -d docs\javadoc $files
+```
+
+## Notes
+
+- CSV data is stored under `data/`.
+- Serialized snapshots are stored under `data/meditrack.ser`.
+- The base package is `com.airtribe.meditrack`.
+- Java package name `interfaces` is used instead of `interface` because `interface` is a reserved Java keyword.

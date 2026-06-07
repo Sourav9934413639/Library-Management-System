@@ -1,0 +1,4 @@
+id,name,age,phone,email,specialization,consultationFee
+D1001,Dr Neha Rao,38,9988776655,neha@example.com,CARDIOLOGY,800.0
+D1002,Dr Arjun Sen,45,9988700000,arjun@example.com,DERMATOLOGY,600.0
+D1003,Dr Kavya Iyer,34,9988711111,kavya@example.com,GENERAL_MEDICINE,500.0
