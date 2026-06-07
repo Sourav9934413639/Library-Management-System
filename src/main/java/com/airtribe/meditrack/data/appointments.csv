@@ -1,0 +1,2 @@
+id,patientId,doctorId,appointmentDate,status,reason
+A1001,P1001,D1002,2026-06-08,PENDING,Sneeze

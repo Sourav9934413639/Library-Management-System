@@ -195,7 +195,7 @@ public class Main {
 
     private void seedDefaultsWhenEmpty() {
         if (doctorService.listDoctors().isEmpty()) {
-            doctorService.addDoctor("Dr Kavya Iyer", 34, "9988711111", "kavya@example.com",
+            doctorService.addDoctor("Sourav Sinha", 34, "7488164548", "sourav9934413639@gmail.com",
                     Specialization.GENERAL_MEDICINE, new BigDecimal("500"));
         }
     }
