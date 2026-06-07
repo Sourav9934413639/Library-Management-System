@@ -1,0 +1,79 @@
+# Setup Instructions
+
+## Prerequisites
+
+* Java JDK 18 or later
+* IntelliJ IDEA
+* Git
+
+## Clone Repository
+
+```bash
+git clone <repository-url>
+cd MediTrack
+```
+
+## Open Project
+
+1. Open IntelliJ IDEA.
+2. Select Open Project.
+3. Choose the project folder.
+
+## Configure JDK
+
+1. Go to File → Project Structure.
+2. Select Project SDK.
+3. Choose JDK 18.
+4. Click Apply and OK.
+
+## Build Project
+
+From IntelliJ:
+
+Build → Rebuild Project
+
+Or using terminal:
+
+```bash
+javac Main.java
+```
+
+## Run Application
+
+Execute Main.java.
+
+The application displays a menu-driven interface for:
+
+* Patient Management
+* Doctor Management
+* Appointment Scheduling
+* Billing
+* Analytics
+
+## Save Data
+
+Choose menu option 9 to save application data.
+
+## Load Data
+
+Run the application with:
+
+```bash
+java Main --loadData
+```
+
+to load persisted CSV data.
+
+## Troubleshooting
+
+### Cannot Resolve Symbol String/Scanner/System
+
+Ensure a valid JDK is configured in Project SDK.
+
+### Build Errors
+
+Rebuild the project after configuring the SDK.
+
+### Git Issues
+
+Verify Git is installed and configured correctly.
